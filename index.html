@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>North Peak Snow Removal | Fast & Reliable Snow Plowing</title>
+  <meta name="description" content="Professional snow removal and ice management for homes and businesses. 24/7 emergency service, seasonal contracts, and per-visit options." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* --- CSS RESET & BASE --- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: #0f172a;
+      background: linear-gradient(180deg, #0b1220 0%, #0b1220 40%, #e5f3ff 40%, #f9fafb 100%);
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* --- LAYOUT HELPERS --- */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 5rem 0;
+      }
+    }
+
+    /* --- HEADER / NAV --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 23, 42, 0.8);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #e5f3ff;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e5f3ff, #38bdf8 45%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0b1120;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.55);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 0.98rem;
+    }
+
+    .logo-text span:last-child {
+      font-size: 0.75rem;
+      color: #cbd5f5;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+      color: #cbd5f5;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      border-radius: 999px;
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #0b1220;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.6);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.75);
+    }
+
+    .nav-cta:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.5);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 20px;
+      height: 2px;
+      border-radius: 999px;
+      background: #e5f3ff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.open span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0.75rem 0 1.25rem;
+      color: #e5f3ff;
+      font-size: 0.95rem;
+    }
+
+    .mobile-menu a {
+      padding: 0.25rem 0;
+    }
+
+    .mobile-menu .nav-cta {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .menu-toggle {
+        display: none;
+      }
+      .nav-links {
+        display: flex;
+      }
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      color: #e5f3ff;
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.14);
+    }
+
+    .hero-badge span:last-child {
+      color: #cbd5f5;
+    }
+
+    .hero-title {
+      font-size: 2.3rem;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.1rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #38bdf8, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      max-width: 34rem;
+      color: #cbd5f5;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 0.7rem 1.25rem;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s ease-out, color 0.12s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #0b1220;
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.9);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.6);
+      color: #e5f3ff;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      font-size: 0.8rem;
+      color: #cbd5f5;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .hero-meta-item span:first-child {
+      font-weight: 600;
+    }
+
+    .hero-meta-item span:last-child {
+      opacity: 0.8;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at 10% 0%, rgba(148, 163, 184, 0.15), transparent 55%), radial-gradient(circle at 110% 40%, rgba(56, 189, 248, 0.4), transparent 55%), rgba(15, 23, 42, 0.9);
+      border-radius: 1.3rem;
+      padding: 1.4rem 1.4rem 1.3rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.85rem;
+      color: #e5f3ff;
+      font-weight: 500;
+    }
+
+    .hero-pill {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      color: #e5f3ff;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-metric {
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      font-size: 0.8rem;
+    }
+
+    .hero-metric strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #cbd5f5;
+    }
+
+    .hero-status span.status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(34, 197, 94, 0.8);
+      color: #bbf7d0;
+    }
+
+    .hero-status span.status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.16);
+    }
+
+    /* --- MAIN SECTIONS WRAPPER (LIGHT BG) --- */
+    .main-light {
+      background: transparent;
+    }
+
+    /* --- SECTION HEADINGS --- */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #0f172a;
+      opacity: 0.7;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+      color: #020617;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #6b7280;
+      max-width: 32rem;
+      margin: 0 auto;
+    }
+
+    /* --- SERVICES --- */
+    .services-grid {
+      display: grid;
+      gap: 1.4rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .service-card {
+      background: #f9fafb;
+      border-radius: 1rem;
+      padding: 1.5rem 1.4rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 18px 30px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 0.9rem;
+      background: radial-gradient(circle at 30% 0%, #e0f2fe, #bae6fd 40%, #7dd3fc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .service-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #020617;
+    }
+
+    .service-text {
+      font-size: 0.9rem;
+      color: #6b7280;
+      flex: 1;
+    }
+
+    .service-meta {
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+      color: #0f172a;
+      font-weight: 500;
+    }
+
+    /* --- TWO COLUMN SECTIONS --- */
+    .two-col {
+      display: grid;
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: #e5f3ff;
+      border: 1px solid #bfdbfe;
+      font-size: 0.75rem;
+      color: #0f172a;
+    }
+
+    .bullet-list {
+      list-style: none;
+      margin-top: 0.7rem;
+    }
+
+    .bullet-list li {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 0.4rem;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      color: #38bdf8;
+      font-size: 1.1rem;
+      line-height: 1.1;
+      margin-top: -1px;
+    }
+
+    .side-card {
+      background: #0f172a;
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.3rem;
+      color: #e5f3ff;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .side-card-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+
+    .side-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .side-card-item span:first-child {
+      display: block;
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+
+    .side-card-item span:last-child {
+      font-weight: 600;
+    }
+
+    /* --- TESTIMONIALS --- */
+    .testimonials-grid {
+      display: grid;
+      gap: 1.4rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .testimonial-card {
+      background: #f9fafb;
+      border-radius: 1rem;
+      padding: 1.3rem 1.2rem;
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      color: #4b5563;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .testimonial-stars {
+      font-size: 0.8rem;
+      color: #f59e0b;
+    }
+
+    .testimonial-author {
+      font-size: 0.85rem;
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .testimonial-meta {
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    /* --- PRICING / SERVICE AREA --- */
+    .pricing-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+    }
+
+    .pricing-table {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .pricing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: #f9fafb;
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      color: #111827;
+    }
+
+    .pricing-row span:last-child {
+      font-weight: 600;
+    }
+
+    .note-text {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 0.6rem;
+    }
+
+    .map-placeholder {
+      border-radius: 1.1rem;
+      background: radial-gradient(circle at 0 0, #e0f2fe, #bfdbfe 30%, #93c5fd 60%, #1e3a8a 100%);
+      padding: 1.2rem 1.1rem;
+      color: #eff6ff;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(59, 130, 246, 0.6);
+      font-size: 0.86rem;
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .map-header span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .map-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .map-tag {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(191, 219, 254, 0.7);
+      font-size: 0.75rem;
+    }
+
+    /* --- CONTACT --- */
+    .contact {
+      padding-bottom: 3.5rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+    }
+
+    .contact-form {
+      background: #f9fafb;
+      border-radius: 1.2rem;
+      padding: 1.6rem 1.5rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 24px 40px rgba(15, 23, 42, 0.05);
+    }
+
+    .contact-form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .contact-form-row label {
+      font-weight: 500;
+      color: #111827;
+    }
+
+    .contact-form-row small {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      border-radius: 0.7rem;
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s ease-out;
+      background: #ffffff;
+    }
+
+    .contact-form textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .contact-inline {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .contact-inline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .contact-hint {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 0.7rem;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .contact-info-item {
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-info-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-info-main {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .contact-info-sub {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .contact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: #e5f3ff;
+      border: 1px solid #bfdbfe;
+      font-size: 0.78rem;
+      margin-top: 0.3rem;
+    }
+
+    .contact-badge span {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      border-top: 1px solid #e5e7eb;
+      padding: 1.2rem 0 1.8rem;
+      background: #f9fafb;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <a href="#top" class="logo">
+          <div class="logo-icon">NP</div>
+          <div class="logo-text">
+            <span>North Peak Snow Removal</span>
+            <span>Residential & Commercial</span>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#about">Why us</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+          <button class="nav-cta" onclick="scrollToSection('contact')">
+            Get a Free Quote
+          </button>
+        </div>
+
+        <button class="nav-cta" onclick="scrollToSection('contact')" style="display:none;" id="navCtaMobileFallback">
+          Quote
+        </button>
+
+        <div class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#services" onclick="closeMobileMenu()">Services</a>
+        <a href="#about" onclick="closeMobileMenu()">Why us</a>
+        <a href="#testimonials" onclick="closeMobileMenu()">Reviews</a>
+        <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="nav-cta">Get a Free Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>On call 24/7</span>
+            <span>Priority routes available for businesses</span>
+          </div>
+          <h1 class="hero-title">
+            Snow doesn’t wait.<br />
+            <span class="highlight">Neither do we.</span>
+          </h1>
+          <p class="hero-subtitle">
+            North Peak Snow Removal keeps your driveways, lots, and walkways clear all winter long. Fast dispatch, reliable crews, and transparent pricing you can count on.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn-primary" onclick="scrollToSection('contact')">
+              Get a Free Quote
+            </button>
+            <button class="btn-secondary" onclick="scrollToSection('services')">
+              View services
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span>15–45 min response</span>
+              <span>For most storms once routes open</span>
+            </div>
+            <div class="hero-meta-item">
+              <span>Seasonal contracts</span>
+              <span>Predictable monthly billing</span>
+            </div>
+            <div class="hero-meta-item">
+              <span>Commercial priority</span>
+              <span>Retail, HOAs, offices, & more</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Live winter readiness">
+          <div class="hero-card-header">
+            <div>
+              <div class="hero-card-title">Tonight’s Storm Readiness</div>
+              <small style="opacity:0.75;">Live status updated hourly</small>
+            </div>
+            <span class="hero-pill">Winter Ops Center</span>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>12</strong>
+              Crews on call
+            </div>
+            <div class="hero-metric">
+              <strong>4</strong>
+              Plow trucks dispatched
+            </div>
+            <div class="hero-metric">
+              <strong>2.5 in</strong>
+              Snow before auto-dispatch
+            </div>
+            <div class="hero-metric">
+              <strong>-5°F</strong>
+              Trigger for ice management
+            </div>
+          </div>
+
+          <div class="hero-status">
+            <span class="status-pill">Accepting new storm clients</span>
+            <span style="opacity:0.8;">Ask about emergency same-day service</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MAIN LIGHT CONTENT -->
+    <div class="main-light">
+      <!-- SERVICES -->
+      <section id="services">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-kicker">Services</div>
+            <h2 class="section-title">Everything you need to stay clear & safe</h2>
+            <p class="section-subtitle">
+              Flexible plans for homeowners, property managers, and businesses of every size.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-icon">🏠</div>
+              <h3 class="service-title">Residential Snow Plowing</h3>
+              <p class="service-text">
+                Driveways, walkways, steps, and entrances cleared after each storm. Optional shoveling of decks and patios. Perfect for busy families and seniors.
+              </p>
+              <p class="service-meta">Per-visit or seasonal contracts available.</p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">🏢</div>
+              <h3 class="service-title">Commercial Lots & Walkways</h3>
+              <p class="service-text">
+                Retail centers, offices, warehouses, churches, and HOAs. Pre-snow salting, overnight plowing, and zero-tolerance ice management for high-traffic areas.
+              </p>
+              <p class="service-meta">Priority routing during peak hours.</p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">🧊</div>
+              <h3 class="service-title">Ice Management & Salting</h3>
+              <p class="service-text">
+                Sidewalks, parking lots, and entryways treated before and after storms. We use pet-friendly and concrete-safe products upon request.
+              </p>
+              <p class="service-meta">Black-ice monitoring during deep freezes.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY US / ABOUT -->
+      <section id="about">
+        <div class="container two-col">
+          <div>
+            <div class="section-kicker" style="text-align:left;">Why choose us</div>
+            <h2 class="section-title" style="text-align:left;margin-bottom:0.4rem;">
+              Reliable crews. Real communication.
+            </h2>
+            <p class="section-subtitle" style="text-align:left;margin:0;">
+              We treat every driveway and parking lot like it’s our own. That means clear expectations, proactive updates, and crews that actually show up on time.
+            </p>
+
+            <div class="pill-list">
+              <span class="pill">Photo proof after service</span>
+              <span class="pill">Text & email updates</span>
+              <span class="pill">Insured & background checked</span>
+            </div>
+
+            <ul class="bullet-list">
+              <li>Storm tracking begins days in advance so you’re never surprised.</li>
+              <li>Dedicated routes and drivers so you see the same faces each storm.</li>
+              <li>24/7 dispatch during major weather events with real humans on the line.</li>
+              <li>Modern equipment maintained before every storm for maximum uptime.</li>
+            </ul>
+          </div>
+
+          <aside class="side-card">
+            <div class="side-card-title">By the numbers (last winter)</div>
+            <div class="side-card-grid">
+              <div class="side-card-item">
+                <span>Storms serviced</span>
+                <span>38</span>
+              </div>
+              <div class="side-card-item">
+                <span>Average response</span>
+                <span>29 min</span>
+              </div>
+              <div class="side-card-item">
+                <span>Seasonal clients</span>
+                <span>220+</span>
+              </div>
+              <div class="side-card-item">
+                <span>Customer rating</span>
+                <span>4.9 / 5.0</span>
+              </div>
+            </div>
+            <p style="font-size:0.78rem;margin-top:0.9rem;opacity:0.85;">
+              Ask about our <strong>“No Snow Left Behind” guarantee</strong>: if the city plow blocks your driveway within 8 hours of our visit, we’ll come back and clear the end — free.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="testimonials">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-kicker">Reviews</div>
+            <h2 class="section-title">Neighbors who trust North Peak</h2>
+            <p class="section-subtitle">
+              Real feedback from homeowners and businesses who rely on us every time winter hits.
+            </p>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <div class="testimonial-stars">★★★★★</div>
+              <p>
+                “They’re at our house before I even finish my first cup of coffee. Driveway, sidewalks, front steps — everything is spotless. It’s the best money we spend all winter.”
+              </p>
+              <div>
+                <div class="testimonial-author">Megan R.</div>
+                <div class="testimonial-meta">Residential client • 3rd season</div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-stars">★★★★★</div>
+              <p>
+                “Our parking lot has to be clear by 6 AM or we lose business. North Peak has never missed a storm and sends photos after each visit. Couldn’t recommend more.”
+              </p>
+              <div>
+                <div class="testimonial-author">Daniel K.</div>
+                <div class="testimonial-meta">Retail plaza manager</div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-stars">★★★★★</div>
+              <p>
+                “As an HOA, we needed someone who communicates clearly and bills simply. Their seasonal contract is easy to understand and the residents are happy.”
+              </p>
+              <div>
+                <div class="testimonial-author">Oak Ridge HOA</div>
+                <div class="testimonial-meta">Townhome community</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING / AREA -->
+      <section id="pricing">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-kicker">Pricing & service area</div>
+            <h2 class="section-title">Straightforward pricing, no surprises</h2>
+            <p class="section-subtitle">
+              Final pricing depends on the size of your property, slope, and complexity. Get a firm quote in under 24 hours.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <div>
+              <h3 style="font-size:1.05rem;margin-bottom:0.7rem;">Typical price ranges</h3>
+              <div class="pricing-table">
+                <div class="pricing-row">
+                  <span>Standard driveway (up to 2 cars)</span>
+                  <span>From $35 / visit</span>
+                </div>
+                <div class="pricing-row">
+                  <span>Large driveway or corner lot</span>
+                  <span>$45–$75 / visit</span>
+                </div>
+                <div class="pricing-row">
+                  <span>Small commercial lot + walks</span>
+                  <span>From $165 / storm</span>
+                </div>
+                <div class="pricing-row">
+                  <span>Seasonal residential contract</span>
+                  <span>From $89 / month</span>
+                </div>
+              </div>
+              <p class="note-text">
+                Seasonal contracts include unlimited visits within a set snowfall amount and optional add-ons like roof raking and deck clearing.
+              </p>
+            </div>
+
+            <aside class="map-placeholder">
+              <div class="map-header">
+                <div>
+                  <div style="font-size:0.85rem;font-weight:600;">Service area</div>
+                  <span>Based out of your city & surrounding suburbs</span>
+                </div>
+                <span>📍</span>
+              </div>
+              <p>
+                We currently serve most neighborhoods within roughly a 25–30 minute drive of our yard. For larger commercial sites, we may travel farther.
+              </p>
+              <div class="map-tags">
+                <span class="map-tag">Downtown & surrounding</span>
+                <span class="map-tag">Suburban neighborhoods</span>
+                <span class="map-tag">Business parks</span>
+                <span class="map-tag">HOAs & communities</span>
+              </div>
+              <p class="note-text" style="margin-top:0.7rem;color:#e5f3ff;">
+                Not sure if you’re in range? Include your address in the quote form and we’ll confirm quickly.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-kicker">Get a quote</div>
+            <h2 class="section-title">Tell us about your property</h2>
+            <p class="section-subtitle">
+              Share a few details and we’ll follow up with a quote and next steps. For urgent storms, call directly after submitting.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- NETLIFY FORMS BACKEND: form name="quote" -->
+            <form 
+              name="quote" 
+              class="contact-form" 
+              method="POST" 
+              data-netlify="true"
+            >
+              <input type="hidden" name="form-name" value="quote" />
+
+              <div class="contact-inline">
+                <div class="contact-form-row">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+                </div>
+                <div class="contact-form-row">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                </div>
+              </div>
+
+              <div class="contact-inline">
+                <div class="contact-form-row">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" />
+                  <small>We’ll only call for urgent storm updates.</small>
+                </div>
+                <div class="contact-form-row">
+                  <label for="propertyType">Property type</label>
+                  <select id="propertyType" name="propertyType">
+                    <option value="residential">Residential home</option>
+                    <option value="multi-unit">Multi-unit / HOA</option>
+                    <option value="commercial">Commercial / business</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="contact-form-row">
+                <label for="address">Address or nearest intersection</label>
+                <input id="address" name="address" type="text" placeholder="123 Main St or Main & 3rd" required />
+              </div>
+
+              <div class="contact-form-row">
+                <label for="details">How can we help?</label>
+                <textarea id="details" name="details" placeholder="Tell us about your driveway, parking lot, walkways, and what kind of service you’re looking for (per-visit, seasonal, emergency, etc.)."></textarea>
+              </div>
+
+              <div class="contact-form-row">
+                <label>Timeline</label>
+                <div style="display:flex;flex-wrap:wrap;gap:0.6rem;font-size:0.85rem;">
+                  <label><input type="radio" name="timeline" value="asap" checked /> As soon as possible</label>
+                  <label><input type="radio" name="timeline" value="this-week" /> This week</label>
+                  <label><input type="radio" name="timeline" value="seasonal" /> Seasonal contract</label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary" style="margin-top:0.5rem;">
+                Submit Quote Request
+              </button>
+              <div class="contact-hint">
+                When you deploy this site on Netlify, submissions to this form (quote) will appear under the Forms tab, and you can enable email notifications for the business owner.
+              </div>
+            </form>
+
+            <div class="contact-info">
+              <div class="contact-info-item">
+                <div class="contact-info-label">Dispatch & emergencies</div>
+                <div class="contact-info-main">(555) 987-6543</div>
+                <div class="contact-info-sub">Call or text during storms — 24/7.</div>
+                <div class="contact-badge">
+                  ❄️ <span>Storm hotline</span>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-label">Email</div>
+                <div class="contact-info-main">hello@northpeaksnow.com</div>
+                <div class="contact-info-sub">For quotes, contracts, and billing questions.</div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-label">Winter hours</div>
+                <div class="contact-info-main">On call 24/7 during active storms</div>
+                <div class="contact-info-sub">Office: Mon–Fri, 8 AM – 5 PM</div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-label">Social</div>
+                <div class="contact-info-sub">
+                  Follow along for storm updates, behind-the-scenes, and winter safety tips.<br />
+                  <strong>@northpeaksnow</strong> on Instagram & Facebook.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> North Peak Snow Removal. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="#contact">Request a quote</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll helper
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const offset = 80;
+      const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({
+        top,
+        behavior: "smooth"
+      });
+    }
+
+    // Mobile menu
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    if (menuToggle) {
+      menuToggle.addEventListener("click", () => {
+        menuToggle.classList.toggle("open");
+        const isOpen = menuToggle.classList.contains("open");
+        mobileMenu.style.display = isOpen ? "flex" : "none";
+        menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    }
+
+    function closeMobileMenu() {
+      if (!menuToggle) return;
+      menuToggle.classList.remove("open");
+      mobileMenu.style.display = "none";
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+		
